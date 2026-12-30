@@ -1,8 +1,8 @@
 class Swiftdepot < Formula
   desc "Restore locked Swift dependencies for Xcode and Swift Package Manager"
   homepage "https://github.com/gabriel/swift-depot"
-  url "https://github.com/gabriel/swift-depot/releases/download/v0.2.2/swiftdepot-v0.2.2-macos-arm64.tar.gz"
-  sha256 "bb663882e458f3dee70ec19421ba057dd69c22a87cc41d2b42911d21b66211ad"
+  url "https://github.com/gabriel/swift-depot/releases/download/v0.2.3/swiftdepot-v0.2.3-macos-arm64.tar.gz"
+  sha256 "1f468558fb5eb79cfafc0d0633be544b940ab5825e5215d3f4e52b0edfe8dd3c"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64

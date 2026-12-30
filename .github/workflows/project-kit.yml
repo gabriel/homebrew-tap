@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - Formula/project-kit.rb
+      - Formula/swiftdepot.rb
+      - tests/apple-starter.sh
       - .github/workflows/project-kit.yml
   push:
     branches: [main]
     paths:
       - Formula/project-kit.rb
+      - Formula/swiftdepot.rb
+      - tests/apple-starter.sh
       - .github/workflows/project-kit.yml
 
 permissions:
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   install:
-    name: Install and test Project Kit
+    name: Install Project Kit and build with SwiftDepot
     runs-on: macos-26
     timeout-minutes: 15
     env:
@@ -31,10 +35,12 @@ jobs:
         run: |
           brew tap gabriel/tap "$GITHUB_WORKSPACE"
           test "$(git -C "$(brew --repo gabriel/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Install and test the formula
+      - name: Install both formulas and test Project Kit
         working-directory: ${{ runner.temp }}
         run: |
-          brew install gabriel/tap/project-kit
+          brew install gabriel/tap/project-kit gabriel/tap/swiftdepot
           project-kit --version
           brew test gabriel/tap/project-kit
       - run: brew audit --strict --formula gabriel/tap/project-kit
+      - name: Build and test an Apple starter from the Homebrew SwiftDepot cache
+        run: bash tests/apple-starter.sh
