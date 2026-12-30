@@ -3,8 +3,8 @@ class ProjectKit < Formula
 
   desc "Create and manage Mac apps, iOS apps and Rust tools with mise"
   homepage "https://github.com/gabriel/project-kit"
-  url "https://github.com/gabriel/project-kit/releases/download/v0.1.1/project-kit-0.1.1.tar.gz"
-  sha256 "281546ae45d8e2fed7f3a4cee44cadefb8574ec12c944c9ed10975e3f3593dea"
+  url "https://github.com/gabriel/project-kit/releases/download/v0.1.2/project-kit-0.1.2.tar.gz"
+  sha256 "a4db621a43fa002070b83ce0e351fce781e03ffcbd7e3cf1ef5daef88cfa98f5"
   license "AGPL-3.0-only"
 
   depends_on "mise"
@@ -20,7 +20,7 @@ class ProjectKit < Formula
   test do
     assert_equal "project-kit #{version}", shell_output("#{bin}/project-kit --version").strip
 
-    system bin/"project-kit", "new", "mac-ios", "Notes", "--bundle-id", "org.example.Notes"
+    system bin/"project-kit", "new", "apple", "Notes", "--bundle-id", "org.example.Notes"
     tasks = (testpath/"Notes/mise.toml").read
     assert_match "[tasks.beta]", tasks
     assert_match "[tasks.testflight]", tasks
