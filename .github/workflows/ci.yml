@@ -1,0 +1,29 @@
+name: Homebrew
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  project-kit:
+    runs-on: macos-26
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Tap the checked-out commit
+        run: |
+          brew tap gabriel/tap "$GITHUB_WORKSPACE"
+          test "$(git -C "$(brew --repo gabriel/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install and test the formula
+        working-directory: ${{ runner.temp }}
+        run: |
+          brew install gabriel/tap/project-kit
+          project-kit --version
+          brew test gabriel/tap/project-kit
