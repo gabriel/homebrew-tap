@@ -1,5 +1,29 @@
 # Gabriel’s Homebrew tap
 
+## Build an Apple app with both tools
+
+On Apple Silicon with macOS 15 or newer, install Xcode with Swift 6.3 or
+newer and the Mac and iOS SDKs. Then run the following commands.
+
+```sh
+brew install gabriel/tap/project-kit gabriel/tap/swiftdepot
+project-kit new apple Notes --bundle-id com.example.Notes
+cd Notes
+mise install
+mise build
+mise test
+```
+
+If mise requests trust, review `mise.toml` and run `mise trust`. New Apple apps
+pin SwiftDepot through mise, so installing only Project Kit also works.
+The Homebrew `swiftdepot` command is available outside those projects.
+Both can use `~/Library/Caches/swiftdepot` as the shared cache.
+
+A new app needs no `Package.resolved`. After changing dependencies, run
+`mise resolve` and commit any lockfiles that SwiftPM or Xcode creates.
+After the first build, try `SWIFTDEPOT_OFFLINE=1 mise build` with the same
+toolchain and packages.
+
 ## SwiftDepot
 
 [SwiftDepot](https://github.com/gabriel/swift-depot) restores locked Swift dependencies
