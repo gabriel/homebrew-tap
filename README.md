@@ -1,4 +1,29 @@
-# Gabriel's Homebrew tap
+# Gabriel’s Homebrew tap
+
+## SwiftDepot
+
+[SwiftDepot](https://github.com/gabriel/swift-depot) restores locked Swift dependencies
+into private Xcode and SwiftPM workspaces. The formula installs the Apple Silicon
+release binary and checks its SHA-256. Restoring packages requires macOS 15 or newer,
+Git and Xcode with Swift 6.3 or newer.
+
+```sh
+brew install gabriel/tap/swiftdepot
+swiftdepot --version
+```
+
+Homebrew adds this tap as part of the install. To check or upgrade your copy, run
+
+```sh
+brew test gabriel/tap/swiftdepot
+brew update
+brew upgrade gabriel/tap/swiftdepot
+```
+
+See [the SwiftDepot examples](https://github.com/gabriel/swift-depot#use-it)
+for Xcode projects, workspaces and Swift packages.
+
+## Project Kit
 
 Install [Project Kit](https://github.com/gabriel/project-kit) to create Mac
 apps, iOS apps and Rust command-line tools with ready-to-run mise tasks.
@@ -8,7 +33,7 @@ brew install gabriel/tap/project-kit
 project-kit --version
 ```
 
-## Create a project
+### Create a project
 
 Choose one of these starters. Apple projects need Xcode with the SDKs for
 your platforms.
@@ -25,7 +50,7 @@ Mac starters include `mise beta`. iOS starters include `mise testflight`.
 See the [Project Kit guide](https://github.com/gabriel/project-kit#mac-betas)
 for signing, TestFlight setup and adding these tasks to existing apps.
 
-## Upgrade or verify
+### Upgrade or verify
 
 ```sh
 brew upgrade gabriel/tap/project-kit
