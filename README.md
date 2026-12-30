@@ -41,7 +41,7 @@ your platforms.
 ```sh
 project-kit new mac Notes
 project-kit new ios Pocket
-project-kit new mac-ios Sketch --bundle-id com.example.Sketch
+project-kit new apple Sketch --bundle-id com.example.Sketch
 project-kit new rust note-tool
 ```
 
