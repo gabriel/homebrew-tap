@@ -74,6 +74,19 @@ Mac starters include `mise beta`. iOS starters include `mise testflight`.
 See the [Project Kit guide](https://github.com/gabriel/project-kit#mac-betas)
 for signing, TestFlight setup and adding these tasks to existing apps.
 
+### Add SwiftDepot to an existing app
+
+From a trusted checkout, use the installed CLI to generate a standalone task.
+
+```sh
+project-kit add swiftdepot
+mise swiftdepot build
+```
+
+Review and commit `mise-tasks/swiftdepot`. Your current build tasks and tool
+pins stay in place. See the [adoption guide](https://github.com/gabriel/project-kit#use-swiftdepot-in-an-existing-app)
+for explicit Xcode schemes, workspaces, local packages and offline restores.
+
 ### Upgrade or verify
 
 ```sh

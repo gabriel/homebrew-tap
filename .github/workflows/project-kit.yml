@@ -43,4 +43,6 @@ jobs:
           brew test gabriel/tap/project-kit
       - run: brew audit --strict --formula gabriel/tap/project-kit
       - name: Build and test an Apple starter from the Homebrew SwiftDepot cache
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash tests/apple-starter.sh

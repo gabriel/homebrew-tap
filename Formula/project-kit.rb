@@ -3,8 +3,8 @@ class ProjectKit < Formula
 
   desc "Create and manage Mac apps, iOS apps and Rust tools with mise"
   homepage "https://github.com/gabriel/project-kit"
-  url "https://github.com/gabriel/project-kit/releases/download/v0.1.3/project-kit-0.1.3.tar.gz"
-  sha256 "1428a8da47e98994f33a563501306c5830d4db23f7496ce09d48cafa6699aabd"
+  url "https://github.com/gabriel/project-kit/releases/download/v0.1.4/project-kit-0.1.4.tar.gz"
+  sha256 "66bfad0d2a7e7fa769353b2a0a19b09cc06e68fef1d98a141f6a91e64277df60"
   license "AGPL-3.0-only"
 
   depends_on "mise"
@@ -30,6 +30,11 @@ class ProjectKit < Formula
     assert_path_exists testpath/"Notes/scripts/beta.sh"
     assert_path_exists testpath/"Notes/scripts/testflight.py"
     assert_path_exists testpath/"Notes/scripts/packages.py"
+
+    (testpath/"Library/Package.swift").write "// swift-tools-version: 6.3"
+    system bin/"project-kit", "add", "swiftdepot", "Library"
+    assert_predicate testpath/"Library/mise-tasks/swiftdepot", :executable?
+    refute_path_exists testpath/"Library/mise.toml"
 
     system bin/"project-kit", "new", "rust", "note-tool"
     assert_match 'name = "note-tool"', (testpath/"note-tool/Cargo.toml").read
