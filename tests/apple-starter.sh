@@ -1,5 +1,5 @@
 #!/bin/bash
-# Use only the installed tools and a fresh cache. No credentials or uploads.
+# Use the installed tools and a fresh cache. No signing credentials or uploads.
 set -euo pipefail
 unset PROJECT_KIT_SWIFTDEPOT SWIFTDEPOT_OFFLINE
 work=$(mktemp -d)
@@ -40,3 +40,17 @@ for target in mac ios test; do
 done
 test ! -e Core/Package.resolved
 test ! -e Notes.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+# Adopt an existing Xcode app and SwiftPM package using the installed CLI.
+# Both restores must reuse the graphs populated by the Homebrew binary.
+cp mise.toml "$work/original.toml"
+"$kit" add swiftdepot
+test -x mise-tasks/swiftdepot
+mise swiftdepot --offline --incremental build -- -quiet -configuration Debug \
+  -destination 'generic/platform=macOS' -derivedDataPath .build/adopted CODE_SIGNING_ALLOWED=NO
+test -x .build/adopted/Build/Products/Debug/Notes.app/Contents/MacOS/Notes
+"$kit" add swiftdepot Core
+(cd Core && mise swiftdepot --offline test)
+test ! -e Core/Package.resolved
+test ! -e Notes.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+cmp "$work/original.toml" mise.toml
